@@ -14,8 +14,7 @@ router.post(
       .notEmpty().withMessage('Name is required')
       .isLength({ max: 60 }).withMessage('Name must be under 60 characters'),
     body('email')
-      .isEmail().withMessage('Valid email is required')
-      .normalizeEmail(),
+      .isEmail().withMessage('Valid email is required'),
     body('password')
       .isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
   ],
@@ -26,7 +25,7 @@ router.post(
 router.post(
   '/login',
   [
-    body('email').isEmail().withMessage('Valid email is required').normalizeEmail(),
+    body('email').isEmail().withMessage('Valid email is required'),
     body('password').notEmpty().withMessage('Password is required'),
   ],
   login
